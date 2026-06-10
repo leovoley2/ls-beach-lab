@@ -1,0 +1,133 @@
+---
+import { SITE, STATS, waLink } from '@/data/config';
+---
+<section id="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge anim-badge">
+      <span class="dot"></span>
+      Entrenador de la Selección Nacional del Perú durante 9 Años
+    </div>
+
+    <h1 class="anim-title">
+      LLEVA TU<br />
+      <span class="gold text-shine">VÓLEY PLAYA</span><br />
+      <span class="stroke">AL SIGUIENTE</span><br />
+      NIVEL
+    </h1>
+
+    <p class="hero-sub anim-sub">
+      Entrenamiento <strong>100% personalizado</strong> de la mano de
+      <strong>{SITE.coach}</strong>, entrenador de la Selección Nacional del Perú.
+      Metodología de élite. Máximo <strong>4 atletas por sesión.</strong>
+    </p>
+
+    <div class="hero-ctas anim-ctas">
+      <a href={waLink('Hola Leo, quiero empezar a entrenar en LS Beach Lab')} target="_blank" class="btn-primary">
+        💬 Escribirle a Leo
+      </a>
+      <a href="#precios" class="btn-ghost">Ver Precios →</a>
+    </div>
+
+    <div class="hero-stats anim-stats">
+      {STATS.map(s => (
+        <div>
+          <div class="stat-num">{s.num}</div>
+          <div class="stat-label">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #hero {
+    min-height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background: url('/images/leo.jpg') center top / cover no-repeat;
+    animation: kenBurns 18s ease-out forwards;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(100deg,
+        rgba(7,17,31,0.97) 0%,
+        rgba(7,17,31,0.85) 42%,
+        rgba(7,17,31,0.3)  70%,
+        rgba(7,17,31,0.1)  100%),
+      linear-gradient(0deg, rgba(7,17,31,0.95) 0%, transparent 40%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(27,79,138,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27,79,138,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridFadeIn 2s ease-out forwards;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 140px 5% 90px; max-width: 720px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(196,150,58,0.12); border: 1px solid rgba(196,150,58,0.45);
+    color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+    padding: 8px 18px; border-radius: 50px; margin-bottom: 30px; text-transform: uppercase;
+  }
+  .dot {
+    width: 6px; height: 6px; background: var(--gold); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:0.2 } }
+
+  @keyframes kenBurns {
+    from { transform: scale(1.08); }
+    to   { transform: scale(1); }
+  }
+
+  @keyframes gridFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* Aura-style staggered entrance — cubic-bezier(.22,1,.36,1) = spring-like overshoot */
+  .anim-badge  { animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) 0.3s  both; }
+  .anim-title  { animation: fadeUp 0.8s cubic-bezier(.22,1,.36,1) 0.5s  both; }
+  .anim-sub    { animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) 0.75s both; }
+  .anim-ctas   { animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) 0.95s both; }
+  .anim-stats  { animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) 1.15s both; }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(58px, 8vw, 100px);
+    line-height: 0.92; letter-spacing: 1px; margin-bottom: 26px;
+  }
+  .hero-sub {
+    font-size: 17px; line-height: 1.65; color: rgba(255,255,255,0.62);
+    max-width: 500px; margin-bottom: 40px;
+  }
+  .hero-sub strong { color: var(--white); }
+
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 56px; }
+
+  .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+  .stat-num { font-family: var(--font-display); font-size: 42px; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--gray); letter-spacing: 0.5px; margin-top: 3px; text-transform: uppercase; }
+</style>

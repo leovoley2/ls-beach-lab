@@ -1,0 +1,71 @@
+---
+import { SESSION_FEATURES } from '@/data/config';
+---
+<section id="sesion">
+  <div class="sesion-header fade-up center">
+    <p class="section-label">Cada Sesión Incluye</p>
+    <h2>ENTRENAMIENTO QUE<br /><span class="gold">VAS A SENTIR</span></h2>
+    <p class="section-desc">Cada sesión de 1 hora 30 minutos está diseñada para extraer lo máximo de ti.</p>
+  </div>
+
+  <div class="features-grid">
+    {SESSION_FEATURES.map((f, i) => (
+      <div class={`feature-card fade-up d${i}`}>
+        <div class="feat-icon">{f.icon}</div>
+        <h3>{f.title}</h3>
+        <p>{f.desc}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="sesion-duration fade-up">
+    <div class="duration-icon">⏱️</div>
+    <div>
+      <h4>1 hora 30 minutos de trabajo puro</h4>
+      <p>Sesiones intensas, estructuradas y con feedback inmediato.
+         Sin relleno, sin tiempo muerto. Máximo 4 atletas por sesión
+         para garantizar atención individual.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  #sesion { background: var(--dark); padding: 96px 5%; }
+
+  .sesion-header { margin-bottom: 60px; }
+
+  .features-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    max-width: 1100px; margin: 0 auto 40px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px; padding: 28px 22px; text-align: center;
+    transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(196,150,58,0.3); }
+  .feature-card:hover::after { transform: scaleX(1); }
+  .feat-icon { font-size: 36px; margin-bottom: 14px; }
+  .feature-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .feature-card p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  .sesion-duration {
+    max-width: 1100px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(27,79,138,0.25), rgba(196,150,58,0.12));
+    border: 1px solid rgba(196,150,58,0.25); border-radius: 16px;
+    padding: 28px 36px; display: flex; align-items: center; gap: 24px;
+  }
+  .duration-icon { font-size: 40px; flex-shrink: 0; }
+  .sesion-duration h4 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .sesion-duration p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  @media(max-width: 900px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .sesion-duration { flex-direction: column; text-align: center; }
+  }
+</style>

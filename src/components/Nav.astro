@@ -1,0 +1,121 @@
+---
+import { SITE, waLink } from '@/data/config';
+---
+<nav id="navbar">
+  <a href="/" aria-label="LS Beach Lab Home">
+    <img src="/images/logo-text.png" alt={SITE.name} />
+  </a>
+  <div class="nav-links">
+    <a href="#about">El Coach</a>
+    <a href="#sesion">Las Sesiones</a>
+    <a href="#precios">Precios</a>
+    <a href="#resultados">Resultados</a>
+    <a href={waLink('Hola Leo, quiero información sobre LS Beach Lab')} target="_blank" class="nav-cta">
+      Empezar →
+    </a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menú">☰</button>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <button class="drawer-close" id="drawerClose">✕</button>
+  <a href="#about"       onclick="closeDrawer()">El Coach</a>
+  <a href="#sesion"      onclick="closeDrawer()">Las Sesiones</a>
+  <a href="#precios"     onclick="closeDrawer()">Precios</a>
+  <a href="#resultados"  onclick="closeDrawer()">Resultados</a>
+  <a href={waLink('Hola Leo, quiero información sobre LS Beach Lab')} target="_blank" class="drawer-cta">
+    💬 Escribirle a Leo
+  </a>
+</div>
+<div class="nav-backdrop" id="navBackdrop" onclick="closeDrawer()"></div>
+
+<style>
+  @keyframes navLinkFade {
+    from { opacity: 0; transform: translateY(-7px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 5%; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(7,17,31,0.92); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(196,150,58,0.15);
+    transition: padding 0.3s;
+    animation: slideDown 0.6s cubic-bezier(.22,1,.36,1) both;
+  }
+  nav img { height: 32px; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 500;
+    letter-spacing: 0.4px; transition: color 0.2s;
+    opacity: 0;
+    animation: navLinkFade 0.5s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:nth-child(1) { animation-delay: 0.15s; }
+  .nav-links a:nth-child(2) { animation-delay: 0.20s; }
+  .nav-links a:nth-child(3) { animation-delay: 0.25s; }
+  .nav-links a:nth-child(4) { animation-delay: 0.30s; }
+  .nav-links a:nth-child(5) { animation-delay: 0.35s; }
+  .nav-cta {
+    background: var(--gold) !important; color: var(--dark) !important;
+    font-weight: 700 !important; padding: 9px 20px; border-radius: 6px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* Burger */
+  .nav-burger {
+    display: none; background: none; border: none;
+    color: var(--white); font-size: 22px; cursor: pointer;
+  }
+
+  /* Drawer */
+  .nav-drawer {
+    position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+    background: var(--dark2); z-index: 200; padding: 60px 32px 32px;
+    display: flex; flex-direction: column; gap: 28px;
+    transition: right 0.35s ease; border-left: 1px solid rgba(196,150,58,0.15);
+  }
+  .nav-drawer.open { right: 0; }
+  .nav-drawer a { color: rgba(255,255,255,0.8); font-size: 18px; font-weight: 500; }
+  .nav-drawer a:hover { color: var(--gold); }
+  .drawer-close {
+    position: absolute; top: 18px; right: 20px;
+    background: none; border: none; color: var(--white); font-size: 20px; cursor: pointer;
+  }
+  .drawer-cta {
+    background: linear-gradient(135deg, #25D366, #128C7E) !important;
+    color: white !important; font-weight: 700 !important;
+    padding: 14px 20px; border-radius: 10px; text-align: center;
+  }
+  .nav-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 150; backdrop-filter: blur(2px);
+  }
+  .nav-backdrop.open { display: block; }
+
+  @media(max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-burger { display: block; }
+  }
+</style>
+
+<script>
+  const burger   = document.getElementById('navBurger');
+  const drawer   = document.getElementById('navDrawer');
+  const backdrop = document.getElementById('navBackdrop');
+
+  burger?.addEventListener('click', () => {
+    drawer?.classList.toggle('open');
+    backdrop?.classList.toggle('open');
+  });
+
+  (window as any).closeDrawer = () => {
+    drawer?.classList.remove('open');
+    backdrop?.classList.remove('open');
+  };
+
+  document.getElementById('drawerClose')?.addEventListener('click', (window as any).closeDrawer);
+</script>

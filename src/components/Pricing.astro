@@ -1,0 +1,152 @@
+---
+import { PLANS, PACKAGES, waLink } from '@/data/config';
+---
+<section id="precios">
+  <div class="precios-header fade-up center">
+    <p class="section-label">Inversión</p>
+    <h2>ELIGE CÓMO<br /><span class="gold">ENTRENAR</span></h2>
+    <p class="section-desc">
+      El precio por sesión se adapta a la cantidad de atletas.
+      A más socios de entrenamiento, menor inversión individual.
+    </p>
+  </div>
+
+  <div class="planes-grid">
+    {PLANS.map((plan, i) => (
+      <div class={`plan fade-up d${i} ${plan.featured ? 'featured' : ''}`}>
+        {plan.badge && <span class="plan-badge">{plan.badge}</span>}
+        <div class="plan-icon">{plan.icon}</div>
+        <p class="plan-tier">{plan.tier}</p>
+        <h3 class="plan-name">{plan.name}</h3>
+        <p class="plan-tagline">{plan.tagline}</p>
+
+        <div class="price-block">
+          <div class="price-row">
+            {plan.priceFrom && <span class="price-from">desde</span>}
+            <span class="price-currency">S/</span>
+            <span class="price-amount">{plan.price}</span>
+            <span class="price-unit">{plan.unit}</span>
+          </div>
+          <p class="price-note">{plan.note}</p>
+        </div>
+
+        <hr class="divider" />
+
+        <ul class="plan-features">
+          {plan.features.map(f => (
+            <li><span class="check">✦</span> {f}</li>
+          ))}
+        </ul>
+
+        <a
+          href={waLink(plan.waMsg)}
+          target="_blank"
+          class={plan.ctaStyle === 'filled' ? 'btn-filled' : 'btn-outline'}
+        >
+          {plan.cta}
+        </a>
+      </div>
+    ))}
+  </div>
+
+  <!-- Paquetes -->
+  <div class="paquetes-note liquid-glass fade-up">
+    <div class="note-icon">📦</div>
+    <div class="note-body">
+      <h4>Paquetes de sesiones con descuento</h4>
+      <p>Cierra un paquete y paga menos por cada sesión. Aplica para todos los planes:</p>
+      <div class="pkg-grid">
+        {PACKAGES.map(p => (
+          <div class="pkg-chip">
+            <strong>{p.label}</strong>
+            {p.desc}
+          </div>
+        ))}
+      </div>
+      <p class="pkg-link">
+        <a href={waLink('Hola Leo, quiero saber más sobre los paquetes de sesiones')} target="_blank">
+          Escríbeme para calcular tu paquete ideal →
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  #precios { background: var(--dark2); padding: 96px 5%; }
+  .precios-header { margin-bottom: 64px; }
+
+  .planes-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .plan {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 36px 30px;
+    display: flex; flex-direction: column; gap: 0;
+    transition: transform 0.6s cubic-bezier(.22,1,.36,1),
+                border-color 0.6s cubic-bezier(.22,1,.36,1),
+                background 0.6s cubic-bezier(.22,1,.36,1),
+                box-shadow 0.6s cubic-bezier(.22,1,.36,1);
+    position: relative; overflow: hidden;
+  }
+  .plan:hover {
+    transform: translateY(-12px) scale(1.01);
+    border-color: rgba(196,150,58,0.45);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+  }
+  .plan.featured {
+    background: linear-gradient(160deg, rgba(27,79,138,0.28), rgba(196,150,58,0.1));
+    border-color: var(--gold); transform: scale(1.03);
+  }
+  .plan.featured:hover { transform: scale(1.03) translateY(-10px); }
+
+  .plan-badge {
+    position: absolute; top: 18px; right: 18px;
+    background: var(--gold); color: var(--dark);
+    font-size: 10px; font-weight: 800; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 50px; text-transform: uppercase;
+  }
+  .plan-icon { font-size: 32px; margin-bottom: 12px; }
+  .plan-tier { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+  .plan-name { font-family: var(--font-display); font-size: 32px; margin-bottom: 8px; line-height: 1; }
+  .plan-tagline { font-size: 13px; color: var(--gray); line-height: 1.6; margin-bottom: 22px; min-height: 54px; }
+
+  .price-block { margin-bottom: 20px; }
+  .price-row { display: flex; align-items: baseline; gap: 5px; }
+  .price-from { font-size: 12px; color: var(--gray); }
+  .price-currency { font-size: 16px; color: var(--gold); font-weight: 700; }
+  .price-amount { font-family: var(--font-display); font-size: 52px; color: var(--white); line-height: 1; }
+  .price-unit { font-size: 13px; color: var(--gray); }
+  .price-note { font-size: 12px; color: rgba(196,150,58,0.8); margin-top: 4px; }
+
+  .divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 16px 0; }
+
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; flex: 1; }
+  .plan-features li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.78); }
+  .check { color: var(--gold); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Paquetes */
+  .paquetes-note {
+    max-width: 1100px; margin: 32px auto 0;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 24px 28px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .note-icon { font-size: 24px; flex-shrink: 0; }
+  .note-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .note-body > p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .pkg-grid { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 10px; }
+  .pkg-chip {
+    background: rgba(196,150,58,0.1); border: 1px solid rgba(196,150,58,0.3);
+    border-radius: 8px; padding: 8px 14px; font-size: 13px;
+  }
+  .pkg-chip strong { color: var(--gold); display: block; font-size: 15px; }
+  .pkg-link a { color: var(--gold); font-weight: 600; font-size: 13px; }
+
+  @media(max-width: 900px) {
+    .planes-grid { grid-template-columns: 1fr; }
+    .plan.featured { transform: none; }
+    .plan.featured:hover { transform: translateY(-4px); }
+  }
+</style>

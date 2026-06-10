@@ -1,0 +1,58 @@
+---
+import { waLink } from '@/data/config';
+---
+<section id="cta-final">
+  <div class="cta-bg"></div>
+  <div class="cta-glass liquid-glass fade-up">
+    <div class="cta-glow"></div>
+    <div class="cta-content">
+      <p class="section-label">Da el Primer Paso</p>
+      <h2>¿LISTO PARA<br /><span class="gold text-shine">SUBIR DE NIVEL?</span></h2>
+      <p class="cta-desc">Cada semana sin un plan estructurado es potencial desperdiciado. Escríbeme hoy.</p>
+
+      <a
+        href={waLink('Hola Leo, quiero empezar mi entrenamiento en LS Beach Lab')}
+        target="_blank"
+        class="btn-wa"
+      >
+        <span>💬</span> Hablar con Leo en WhatsApp
+      </a>
+
+      <p class="cta-sub">+51 929 418 895 · Lima, Perú · Respuesta rápida</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  #cta-final {
+    position: relative; overflow: hidden;
+    padding: 80px 5%; text-align: center;
+    background: linear-gradient(135deg, rgba(27,79,138,0.45) 0%, rgba(196,150,58,0.18) 100%);
+    border-top: 1px solid rgba(196,150,58,0.22);
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: url('/images/gallery-beach.jpg') center / cover;
+    opacity: 0.07;
+  }
+  /* Liquid-glass inner card */
+  .cta-glass {
+    position: relative; z-index: 1;
+    max-width: 760px; margin: 0 auto;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 28px; padding: 64px 48px;
+  }
+  /* Radial glow at the top of the card (Aura FinalCTA treatment) */
+  .cta-glow {
+    position: absolute; top: 0; left: 0; right: 0; height: 1px; pointer-events: none;
+    background: radial-gradient(600px circle at 50% 0%, rgba(255,255,255,0.18), transparent 70%);
+    transform: scaleY(160); transform-origin: top; opacity: 0.25;
+  }
+  .cta-content { position: relative; z-index: 1; }
+  .cta-content h2 { font-size: clamp(40px, 6vw, 72px); margin-bottom: 14px; }
+  .cta-desc {
+    font-size: 17px; color: rgba(255,255,255,0.58);
+    margin: 0 auto 38px; max-width: 480px;
+  }
+  .cta-sub { margin-top: 20px; font-size: 12px; color: rgba(255,255,255,0.3); }
+</style>
